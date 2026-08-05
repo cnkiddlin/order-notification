@@ -39,7 +39,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-默认监听 `5556` 端口，可通过环境变量 `PORT` 修改。
+默认监听 `8081` 端口，可通过环境变量 `PORT` 修改。
 
 ## 构建与部署
 

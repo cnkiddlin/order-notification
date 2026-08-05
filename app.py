@@ -28,7 +28,11 @@ def create_reminder():
 def healthz():
     return jsonify({"status": "ok"})
 
+@app.route("/")
+def hello():
+    return jsonify("Order Notification")
+
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "5556"))
+    port = int(os.environ.get("PORT", "8081"))
     app.run(debug=True, port=port)

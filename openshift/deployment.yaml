@@ -16,10 +16,12 @@ spec:
     spec:
       containers:
         - name: order-notification
-          image: image-registry.openshift-image-registry.svc:5000/<namespace>/order-notification:latest
+          # Replace <namespace> with the actual OpenShift project name.
+          image: image-registry.openshift-image-registry.svc:5000/order-app/order-notification:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
-              containerPort: 8080
+              containerPort: 8081
           readinessProbe:
             httpGet:
               path: /healthz
@@ -39,17 +41,3 @@ spec:
             limits:
               cpu: 200m
               memory: 256Mi
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: order-notification
-  labels:
-    app: order-notification
-spec:
-  selector:
-    app: order-notification
-  ports:
-    - name: http
-      port: 8080
-      targetPort: http
